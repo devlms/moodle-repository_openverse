@@ -131,6 +131,10 @@ jobs:
         id: behat
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci behat --profile chrome --scss-deprecations
+        env:
+          # The fake Openverse API is served by the test site itself: PHP's built-in server needs more than one worker
+          # to answer it while it is still serving the file picker request.
+          PHP_CLI_SERVER_WORKERS: '4'
 
       - name: Upload PHP coverage
         if: ${{ !cancelled() && matrix.coverage }}
